@@ -1,0 +1,64 @@
+﻿@model IEnumerable<MyBlogFrontend.Models.Post>
+@{
+    ViewData["Title"] = "MyBlogg - Inlägg";
+}
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4">📝 Mina Inlägg</h1>
+    <p class="text-center text-muted">Senaste inläggen från backend (Docker + SQL Server)</p>
+    <hr />
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning text-center mt-4">
+            Det finns inga inlägg just nu.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var post in Model)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body">
+                            <h4 class="card-title">@post.Title</h4>
+                            <p class="card-text">@post.Content</p>
+                            <p class="text-muted mb-0">
+                                <strong>@post.Author</strong> — publicerad @post.CreatedAt.ToString("yyyy-MM-dd HH:mm")
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    h1 {
+        font-weight: 600;
+    }
+
+    .card {
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s;
+    }
+
+        .card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+    .card-title {
+        color: #2c3e50;
+    }
+
+    .card-text {
+        color: #444;
+    }
+</style>

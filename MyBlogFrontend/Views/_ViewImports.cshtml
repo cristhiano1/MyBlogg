@@ -1,0 +1,17 @@
+﻿@using MyBlogFrontend
+@using MyBlogFrontend.Models
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<h1>Posts</h1>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}
+else if (ViewBag.Posts != null)
+{
+    <pre>@ViewBag.Posts</pre>
+}
+else
+{
+    <p>Cargando...</p>
+}
